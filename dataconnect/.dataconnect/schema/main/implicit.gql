@@ -1,0 +1,40 @@
+extend type Option {
+  """
+  ✨ Implicit primary key field. It's a UUID column default to a generated new value. See `@table` for how to customize it.
+  """
+  id: UUID! @default(expr: "uuidV4()") @fdc_generated(from: "Option", purpose: IMPLICIT_KEY_FIELD)
+}
+extend type Poll {
+  """
+  ✨ Implicit primary key field. It's a UUID column default to a generated new value. See `@table` for how to customize it.
+  """
+  id: UUID! @default(expr: "uuidV4()") @fdc_generated(from: "Poll", purpose: IMPLICIT_KEY_FIELD)
+  """
+  ✨ Implicit foreign key field based on `Poll`.`creator`. It must match the value of `User`.`id`. See `@ref` for how to customize it.
+  """
+  creatorId: UUID @fdc_generated(from: "Poll.creator", purpose: IMPLICIT_REF_FIELD)
+}
+extend type User {
+  """
+  ✨ Implicit primary key field. It's a UUID column default to a generated new value. See `@table` for how to customize it.
+  """
+  id: UUID! @default(expr: "uuidV4()") @fdc_generated(from: "User", purpose: IMPLICIT_KEY_FIELD)
+}
+extend type Vote {
+  """
+  ✨ Implicit primary key field. It's a UUID column default to a generated new value. See `@table` for how to customize it.
+  """
+  id: UUID! @default(expr: "uuidV4()") @fdc_generated(from: "Vote", purpose: IMPLICIT_KEY_FIELD)
+  """
+  ✨ Implicit foreign key field based on `Vote`.`option`. It must match the value of `Option`.`id`. See `@ref` for how to customize it.
+  """
+  optionId: UUID @fdc_generated(from: "Vote.option", purpose: IMPLICIT_REF_FIELD)
+  """
+  ✨ Implicit foreign key field based on `Vote`.`poll`. It must match the value of `Poll`.`id`. See `@ref` for how to customize it.
+  """
+  pollId: UUID @fdc_generated(from: "Vote.poll", purpose: IMPLICIT_REF_FIELD)
+  """
+  ✨ Implicit foreign key field based on `Vote`.`voter`. It must match the value of `User`.`id`. See `@ref` for how to customize it.
+  """
+  voterId: UUID @fdc_generated(from: "Vote.voter", purpose: IMPLICIT_REF_FIELD)
+}

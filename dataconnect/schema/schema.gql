@@ -1,0 +1,24 @@
+type User @table {
+  displayName: String!
+  createdAt: Timestamp!
+  email: String
+  photoUrl: String
+}
+
+type Poll @table {
+  question: String!
+  createdAt: Timestamp!
+  expiresAt: Timestamp
+  creator: User
+}
+
+type Option @table {
+  name: String!
+}
+
+type Vote @table {
+  createdAt: Timestamp!
+  voter: User
+  poll: Poll
+  option: Option
+}

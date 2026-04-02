@@ -1,0 +1,13 @@
+specVersion: "v1"
+serviceId: "dba-team-online-service"
+location: "us-east4"
+schemas:
+  - source: "./schema"
+    datasource:
+      postgresql:
+        database: "dba-team-online-database"
+        cloudSql:
+          instanceId: "dba-team-online-instance"
+          # schemaValidation: "STRICT"     # STRICT mode makes Postgres schema match Data Connect exactly.
+          # schemaValidation: "COMPATIBLE" # COMPATIBLE mode makes Postgres schema compatible with Data Connect.
+connectorDirs: ["./example"]

@@ -1,0 +1,972 @@
+"""
+✨ `Option_KeyOutput` returns the primary key fields of table type `Option`.
+
+It has the same format as `Option_Key`, but is only used as mutation return value.
+"""
+scalar Option_KeyOutput
+"""
+✨ `Poll_KeyOutput` returns the primary key fields of table type `Poll`.
+
+It has the same format as `Poll_Key`, but is only used as mutation return value.
+"""
+scalar Poll_KeyOutput
+"""
+✨ `User_KeyOutput` returns the primary key fields of table type `User`.
+
+It has the same format as `User_Key`, but is only used as mutation return value.
+"""
+scalar User_KeyOutput
+"""
+✨ `Vote_KeyOutput` returns the primary key fields of table type `Vote`.
+
+It has the same format as `Vote_Key`, but is only used as mutation return value.
+"""
+scalar Vote_KeyOutput
+"""
+✨ Generated data input type for table 'Option'. It includes all necessary fields for creating or upserting rows into table.
+"""
+input Option_Data {
+  """
+  ✨ Generated from Field `Option`.`id` of type `UUID!`
+  """
+  id: UUID
+  """
+  ✨ `_expr` server value variant of `id` (✨ Generated from Field `Option`.`id` of type `UUID!`)
+  """
+  id_expr: UUID_Expr @fdc_forbiddenInVariables
+  """
+  ✨ Generated from Field `Option`.`name` of type `String!`
+  """
+  name: String
+  """
+  ✨ `_expr` server value variant of `name` (✨ Generated from Field `Option`.`name` of type `String!`)
+  """
+  name_expr: String_Expr @fdc_forbiddenInVariables
+}
+"""
+✨ Generated filter input type for table 'Option'. This input allows filtering objects using various conditions. Use `_or`, `_and`, and `_not` to compose complex filters.
+"""
+input Option_Filter {
+  """
+  Apply multiple filter conditions using `AND` logic.
+  """
+  _and: [Option_Filter!]
+  """
+  Negate the result of the provided filter condition.
+  """
+  _not: Option_Filter
+  """
+  Apply multiple filter conditions using `OR` logic.
+  """
+  _or: [Option_Filter!]
+  """
+  ✨ Generated from Field `Option`.`id` of type `UUID!`
+  """
+  id: UUID_Filter
+  """
+  ✨ Generated from Field `Option`.`name` of type `String!`
+  """
+  name: String_Filter
+  """
+  ✨ Generated from Field `Option`.`votes_on_option` of type `[Vote!]!`
+  """
+  votes_on_option: Vote_ListFilter
+}
+"""
+✨ Generated first-row input type for table 'Option'. This input selects the first row matching the filter criteria, ordered according to the specified conditions.
+"""
+input Option_FirstRow {
+  """
+  Order the result by the specified fields.
+  """
+  orderBy: [Option_Order!]
+  """
+  Filters rows based on the specified conditions.
+  """
+  where: Option_Filter
+}
+"""
+✨ Generated having input type for table 'Option'. This input allows you to filter groups during aggregate queries using various conditions. Use `_or`, `_and`, and `_not` to compose complex filters.
+"""
+input Option_Having {
+  """
+  Apply multiple Having conditions using `AND` logic.
+  """
+  _and: [Option_Having!]
+  """
+  Whether to apply DISTINCT to the aggregate function.
+  """
+  _distinct: Boolean
+  """
+  Negate the result of the provided Having condition.
+  """
+  _not: Option_Having
+  """
+  Apply multiple Having conditions using `OR` logic.
+  """
+  _or: [Option_Having!]
+  """
+  ✨ Generated from Field `Option`.`_count` of type `Int!`
+  """
+  _count: Int_Filter
+  """
+  ✨ Generated from Field `Option`.`id_count` of type `Int!`
+  """
+  id_count: Int_Filter
+  """
+  ✨ Generated from Field `Option`.`name_count` of type `Int!`
+  """
+  name_count: Int_Filter
+}
+"""
+✨ Generated key input type for table 'Option'. It represents the primary key fields used to uniquely identify a row in the table.
+"""
+input Option_Key {
+  """
+  ✨ Generated from Field `Option`.`id` of type `UUID!`
+  """
+  id: UUID
+  """
+  ✨ `_expr` server value variant of `id` (✨ Generated from Field `Option`.`id` of type `UUID!`)
+  """
+  id_expr: UUID_Expr @fdc_forbiddenInVariables
+}
+"""
+✨ Generated list filter input type for table 'Option'. This input applies filtering logic based on the count or existence of related objects that matches certain criteria.
+"""
+input Option_ListFilter {
+  """
+  The desired number of objects that match the condition (defaults to at least one).
+  """
+  count: Int_Filter = {gt:0}
+  """
+  Condition of the related objects to filter for.
+  """
+  exist: Option_Filter
+}
+"""
+✨ Generated order input type for table 'Option'. This input defines the sorting order of rows in query results based on one or more fields.
+"""
+input Option_Order {
+  """
+  ✨ Generated from Field `Option`.`id` of type `UUID!`
+  """
+  id: OrderDirection
+  """
+  ✨ Generated from Field `Option`.`name` of type `String!`
+  """
+  name: OrderDirection
+  """
+  ✨ Generated from Field `Option`.`_count` of type `Int!`
+  """
+  _count: OrderDirection
+  """
+  ✨ Generated from Field `Option`.`id_count` of type `Int!`
+  """
+  id_count: OrderDirection
+  """
+  ✨ Generated from Field `Option`.`name_count` of type `Int!`
+  """
+  name_count: OrderDirection
+}
+"""
+✨ Generated data input type for table 'Poll'. It includes all necessary fields for creating or upserting rows into table.
+"""
+input Poll_Data {
+  """
+  ✨ Generated from Field `Poll`.`id` of type `UUID!`
+  """
+  id: UUID
+  """
+  ✨ `_expr` server value variant of `id` (✨ Generated from Field `Poll`.`id` of type `UUID!`)
+  """
+  id_expr: UUID_Expr @fdc_forbiddenInVariables
+  """
+  ✨ Generated from Field `Poll`.`creatorId` of type `UUID`
+  """
+  creatorId: UUID
+  """
+  ✨ `_expr` server value variant of `creatorId` (✨ Generated from Field `Poll`.`creatorId` of type `UUID`)
+  """
+  creatorId_expr: UUID_Expr @fdc_forbiddenInVariables
+  """
+  ✨ Generated from Field `Poll`.`creator` of type `User`
+  """
+  creator: User_Key @fdc_forbiddenInVariables
+  """
+  ✨ Generated from Field `Poll`.`createdAt` of type `Timestamp!`
+  """
+  createdAt: Timestamp
+  """
+  ✨ `_expr` server value variant of `createdAt` (✨ Generated from Field `Poll`.`createdAt` of type `Timestamp!`)
+  """
+  createdAt_expr: Timestamp_Expr @fdc_forbiddenInVariables
+  """
+  ✨ `_time` server value variant of `createdAt` (✨ Generated from Field `Poll`.`createdAt` of type `Timestamp!`)
+  """
+  createdAt_time: Timestamp_Relative @fdc_forbiddenInVariables
+  """
+  ✨ `_update` server value variant of `createdAt` (✨ Generated from Field `Poll`.`createdAt` of type `Timestamp!`)
+  """
+  createdAt_update: [Timestamp_Update!] @fdc_forbiddenInVariables
+  """
+  ✨ Generated from Field `Poll`.`expiresAt` of type `Timestamp`
+  """
+  expiresAt: Timestamp
+  """
+  ✨ `_expr` server value variant of `expiresAt` (✨ Generated from Field `Poll`.`expiresAt` of type `Timestamp`)
+  """
+  expiresAt_expr: Timestamp_Expr @fdc_forbiddenInVariables
+  """
+  ✨ `_time` server value variant of `expiresAt` (✨ Generated from Field `Poll`.`expiresAt` of type `Timestamp`)
+  """
+  expiresAt_time: Timestamp_Relative @fdc_forbiddenInVariables
+  """
+  ✨ `_update` server value variant of `expiresAt` (✨ Generated from Field `Poll`.`expiresAt` of type `Timestamp`)
+  """
+  expiresAt_update: [Timestamp_Update!] @fdc_forbiddenInVariables
+  """
+  ✨ Generated from Field `Poll`.`question` of type `String!`
+  """
+  question: String
+  """
+  ✨ `_expr` server value variant of `question` (✨ Generated from Field `Poll`.`question` of type `String!`)
+  """
+  question_expr: String_Expr @fdc_forbiddenInVariables
+}
+"""
+✨ Generated filter input type for table 'Poll'. This input allows filtering objects using various conditions. Use `_or`, `_and`, and `_not` to compose complex filters.
+"""
+input Poll_Filter {
+  """
+  Apply multiple filter conditions using `AND` logic.
+  """
+  _and: [Poll_Filter!]
+  """
+  Negate the result of the provided filter condition.
+  """
+  _not: Poll_Filter
+  """
+  Apply multiple filter conditions using `OR` logic.
+  """
+  _or: [Poll_Filter!]
+  """
+  ✨ Generated from Field `Poll`.`id` of type `UUID!`
+  """
+  id: UUID_Filter
+  """
+  ✨ Generated from Field `Poll`.`creatorId` of type `UUID`
+  """
+  creatorId: UUID_Filter
+  """
+  ✨ Generated from Field `Poll`.`creator` of type `User`
+  """
+  creator: User_Filter
+  """
+  ✨ Generated from Field `Poll`.`createdAt` of type `Timestamp!`
+  """
+  createdAt: Timestamp_Filter
+  """
+  ✨ Generated from Field `Poll`.`expiresAt` of type `Timestamp`
+  """
+  expiresAt: Timestamp_Filter
+  """
+  ✨ Generated from Field `Poll`.`question` of type `String!`
+  """
+  question: String_Filter
+  """
+  ✨ Generated from Field `Poll`.`votes_on_poll` of type `[Vote!]!`
+  """
+  votes_on_poll: Vote_ListFilter
+}
+"""
+✨ Generated first-row input type for table 'Poll'. This input selects the first row matching the filter criteria, ordered according to the specified conditions.
+"""
+input Poll_FirstRow {
+  """
+  Order the result by the specified fields.
+  """
+  orderBy: [Poll_Order!]
+  """
+  Filters rows based on the specified conditions.
+  """
+  where: Poll_Filter
+}
+"""
+✨ Generated having input type for table 'Poll'. This input allows you to filter groups during aggregate queries using various conditions. Use `_or`, `_and`, and `_not` to compose complex filters.
+"""
+input Poll_Having {
+  """
+  Apply multiple Having conditions using `AND` logic.
+  """
+  _and: [Poll_Having!]
+  """
+  Whether to apply DISTINCT to the aggregate function.
+  """
+  _distinct: Boolean
+  """
+  Negate the result of the provided Having condition.
+  """
+  _not: Poll_Having
+  """
+  Apply multiple Having conditions using `OR` logic.
+  """
+  _or: [Poll_Having!]
+  """
+  ✨ Generated from Field `Poll`.`_count` of type `Int!`
+  """
+  _count: Int_Filter
+  """
+  ✨ Generated from Field `Poll`.`createdAt_count` of type `Int!`
+  """
+  createdAt_count: Int_Filter
+  """
+  ✨ Generated from Field `Poll`.`creatorId_count` of type `Int!`
+  """
+  creatorId_count: Int_Filter
+  """
+  ✨ Generated from Field `Poll`.`expiresAt_count` of type `Int!`
+  """
+  expiresAt_count: Int_Filter
+  """
+  ✨ Generated from Field `Poll`.`id_count` of type `Int!`
+  """
+  id_count: Int_Filter
+  """
+  ✨ Generated from Field `Poll`.`question_count` of type `Int!`
+  """
+  question_count: Int_Filter
+  """
+  ✨ Generated from Field `Poll`.`createdAt_min` of type `Timestamp`
+  """
+  createdAt_min: Timestamp_Filter
+  """
+  ✨ Generated from Field `Poll`.`expiresAt_min` of type `Timestamp`
+  """
+  expiresAt_min: Timestamp_Filter
+  """
+  ✨ Generated from Field `Poll`.`createdAt_max` of type `Timestamp`
+  """
+  createdAt_max: Timestamp_Filter
+  """
+  ✨ Generated from Field `Poll`.`expiresAt_max` of type `Timestamp`
+  """
+  expiresAt_max: Timestamp_Filter
+}
+"""
+✨ Generated key input type for table 'Poll'. It represents the primary key fields used to uniquely identify a row in the table.
+"""
+input Poll_Key {
+  """
+  ✨ Generated from Field `Poll`.`id` of type `UUID!`
+  """
+  id: UUID
+  """
+  ✨ `_expr` server value variant of `id` (✨ Generated from Field `Poll`.`id` of type `UUID!`)
+  """
+  id_expr: UUID_Expr @fdc_forbiddenInVariables
+}
+"""
+✨ Generated list filter input type for table 'Poll'. This input applies filtering logic based on the count or existence of related objects that matches certain criteria.
+"""
+input Poll_ListFilter {
+  """
+  The desired number of objects that match the condition (defaults to at least one).
+  """
+  count: Int_Filter = {gt:0}
+  """
+  Condition of the related objects to filter for.
+  """
+  exist: Poll_Filter
+}
+"""
+✨ Generated order input type for table 'Poll'. This input defines the sorting order of rows in query results based on one or more fields.
+"""
+input Poll_Order {
+  """
+  ✨ Generated from Field `Poll`.`id` of type `UUID!`
+  """
+  id: OrderDirection
+  """
+  ✨ Generated from Field `Poll`.`creatorId` of type `UUID`
+  """
+  creatorId: OrderDirection
+  """
+  ✨ Generated from Field `Poll`.`creator` of type `User`
+  """
+  creator: User_Order
+  """
+  ✨ Generated from Field `Poll`.`createdAt` of type `Timestamp!`
+  """
+  createdAt: OrderDirection
+  """
+  ✨ Generated from Field `Poll`.`expiresAt` of type `Timestamp`
+  """
+  expiresAt: OrderDirection
+  """
+  ✨ Generated from Field `Poll`.`question` of type `String!`
+  """
+  question: OrderDirection
+  """
+  ✨ Generated from Field `Poll`.`_count` of type `Int!`
+  """
+  _count: OrderDirection
+  """
+  ✨ Generated from Field `Poll`.`createdAt_count` of type `Int!`
+  """
+  createdAt_count: OrderDirection
+  """
+  ✨ Generated from Field `Poll`.`creatorId_count` of type `Int!`
+  """
+  creatorId_count: OrderDirection
+  """
+  ✨ Generated from Field `Poll`.`expiresAt_count` of type `Int!`
+  """
+  expiresAt_count: OrderDirection
+  """
+  ✨ Generated from Field `Poll`.`id_count` of type `Int!`
+  """
+  id_count: OrderDirection
+  """
+  ✨ Generated from Field `Poll`.`question_count` of type `Int!`
+  """
+  question_count: OrderDirection
+  """
+  ✨ Generated from Field `Poll`.`createdAt_min` of type `Timestamp`
+  """
+  createdAt_min: OrderDirection
+  """
+  ✨ Generated from Field `Poll`.`expiresAt_min` of type `Timestamp`
+  """
+  expiresAt_min: OrderDirection
+  """
+  ✨ Generated from Field `Poll`.`createdAt_max` of type `Timestamp`
+  """
+  createdAt_max: OrderDirection
+  """
+  ✨ Generated from Field `Poll`.`expiresAt_max` of type `Timestamp`
+  """
+  expiresAt_max: OrderDirection
+}
+"""
+✨ Generated data input type for table 'User'. It includes all necessary fields for creating or upserting rows into table.
+"""
+input User_Data {
+  """
+  ✨ Generated from Field `User`.`id` of type `UUID!`
+  """
+  id: UUID
+  """
+  ✨ `_expr` server value variant of `id` (✨ Generated from Field `User`.`id` of type `UUID!`)
+  """
+  id_expr: UUID_Expr @fdc_forbiddenInVariables
+  """
+  ✨ Generated from Field `User`.`createdAt` of type `Timestamp!`
+  """
+  createdAt: Timestamp
+  """
+  ✨ `_expr` server value variant of `createdAt` (✨ Generated from Field `User`.`createdAt` of type `Timestamp!`)
+  """
+  createdAt_expr: Timestamp_Expr @fdc_forbiddenInVariables
+  """
+  ✨ `_time` server value variant of `createdAt` (✨ Generated from Field `User`.`createdAt` of type `Timestamp!`)
+  """
+  createdAt_time: Timestamp_Relative @fdc_forbiddenInVariables
+  """
+  ✨ `_update` server value variant of `createdAt` (✨ Generated from Field `User`.`createdAt` of type `Timestamp!`)
+  """
+  createdAt_update: [Timestamp_Update!] @fdc_forbiddenInVariables
+  """
+  ✨ Generated from Field `User`.`displayName` of type `String!`
+  """
+  displayName: String
+  """
+  ✨ `_expr` server value variant of `displayName` (✨ Generated from Field `User`.`displayName` of type `String!`)
+  """
+  displayName_expr: String_Expr @fdc_forbiddenInVariables
+  """
+  ✨ Generated from Field `User`.`email` of type `String`
+  """
+  email: String
+  """
+  ✨ `_expr` server value variant of `email` (✨ Generated from Field `User`.`email` of type `String`)
+  """
+  email_expr: String_Expr @fdc_forbiddenInVariables
+  """
+  ✨ Generated from Field `User`.`photoUrl` of type `String`
+  """
+  photoUrl: String
+  """
+  ✨ `_expr` server value variant of `photoUrl` (✨ Generated from Field `User`.`photoUrl` of type `String`)
+  """
+  photoUrl_expr: String_Expr @fdc_forbiddenInVariables
+}
+"""
+✨ Generated filter input type for table 'User'. This input allows filtering objects using various conditions. Use `_or`, `_and`, and `_not` to compose complex filters.
+"""
+input User_Filter {
+  """
+  Apply multiple filter conditions using `AND` logic.
+  """
+  _and: [User_Filter!]
+  """
+  Negate the result of the provided filter condition.
+  """
+  _not: User_Filter
+  """
+  Apply multiple filter conditions using `OR` logic.
+  """
+  _or: [User_Filter!]
+  """
+  ✨ Generated from Field `User`.`id` of type `UUID!`
+  """
+  id: UUID_Filter
+  """
+  ✨ Generated from Field `User`.`createdAt` of type `Timestamp!`
+  """
+  createdAt: Timestamp_Filter
+  """
+  ✨ Generated from Field `User`.`displayName` of type `String!`
+  """
+  displayName: String_Filter
+  """
+  ✨ Generated from Field `User`.`email` of type `String`
+  """
+  email: String_Filter
+  """
+  ✨ Generated from Field `User`.`photoUrl` of type `String`
+  """
+  photoUrl: String_Filter
+  """
+  ✨ Generated from Field `User`.`polls_on_creator` of type `[Poll!]!`
+  """
+  polls_on_creator: Poll_ListFilter
+  """
+  ✨ Generated from Field `User`.`votes_on_voter` of type `[Vote!]!`
+  """
+  votes_on_voter: Vote_ListFilter
+}
+"""
+✨ Generated first-row input type for table 'User'. This input selects the first row matching the filter criteria, ordered according to the specified conditions.
+"""
+input User_FirstRow {
+  """
+  Order the result by the specified fields.
+  """
+  orderBy: [User_Order!]
+  """
+  Filters rows based on the specified conditions.
+  """
+  where: User_Filter
+}
+"""
+✨ Generated having input type for table 'User'. This input allows you to filter groups during aggregate queries using various conditions. Use `_or`, `_and`, and `_not` to compose complex filters.
+"""
+input User_Having {
+  """
+  Apply multiple Having conditions using `AND` logic.
+  """
+  _and: [User_Having!]
+  """
+  Whether to apply DISTINCT to the aggregate function.
+  """
+  _distinct: Boolean
+  """
+  Negate the result of the provided Having condition.
+  """
+  _not: User_Having
+  """
+  Apply multiple Having conditions using `OR` logic.
+  """
+  _or: [User_Having!]
+  """
+  ✨ Generated from Field `User`.`_count` of type `Int!`
+  """
+  _count: Int_Filter
+  """
+  ✨ Generated from Field `User`.`createdAt_count` of type `Int!`
+  """
+  createdAt_count: Int_Filter
+  """
+  ✨ Generated from Field `User`.`displayName_count` of type `Int!`
+  """
+  displayName_count: Int_Filter
+  """
+  ✨ Generated from Field `User`.`email_count` of type `Int!`
+  """
+  email_count: Int_Filter
+  """
+  ✨ Generated from Field `User`.`id_count` of type `Int!`
+  """
+  id_count: Int_Filter
+  """
+  ✨ Generated from Field `User`.`photoUrl_count` of type `Int!`
+  """
+  photoUrl_count: Int_Filter
+  """
+  ✨ Generated from Field `User`.`createdAt_min` of type `Timestamp`
+  """
+  createdAt_min: Timestamp_Filter
+  """
+  ✨ Generated from Field `User`.`createdAt_max` of type `Timestamp`
+  """
+  createdAt_max: Timestamp_Filter
+}
+"""
+✨ Generated key input type for table 'User'. It represents the primary key fields used to uniquely identify a row in the table.
+"""
+input User_Key {
+  """
+  ✨ Generated from Field `User`.`id` of type `UUID!`
+  """
+  id: UUID
+  """
+  ✨ `_expr` server value variant of `id` (✨ Generated from Field `User`.`id` of type `UUID!`)
+  """
+  id_expr: UUID_Expr @fdc_forbiddenInVariables
+}
+"""
+✨ Generated list filter input type for table 'User'. This input applies filtering logic based on the count or existence of related objects that matches certain criteria.
+"""
+input User_ListFilter {
+  """
+  The desired number of objects that match the condition (defaults to at least one).
+  """
+  count: Int_Filter = {gt:0}
+  """
+  Condition of the related objects to filter for.
+  """
+  exist: User_Filter
+}
+"""
+✨ Generated order input type for table 'User'. This input defines the sorting order of rows in query results based on one or more fields.
+"""
+input User_Order {
+  """
+  ✨ Generated from Field `User`.`id` of type `UUID!`
+  """
+  id: OrderDirection
+  """
+  ✨ Generated from Field `User`.`createdAt` of type `Timestamp!`
+  """
+  createdAt: OrderDirection
+  """
+  ✨ Generated from Field `User`.`displayName` of type `String!`
+  """
+  displayName: OrderDirection
+  """
+  ✨ Generated from Field `User`.`email` of type `String`
+  """
+  email: OrderDirection
+  """
+  ✨ Generated from Field `User`.`photoUrl` of type `String`
+  """
+  photoUrl: OrderDirection
+  """
+  ✨ Generated from Field `User`.`_count` of type `Int!`
+  """
+  _count: OrderDirection
+  """
+  ✨ Generated from Field `User`.`createdAt_count` of type `Int!`
+  """
+  createdAt_count: OrderDirection
+  """
+  ✨ Generated from Field `User`.`displayName_count` of type `Int!`
+  """
+  displayName_count: OrderDirection
+  """
+  ✨ Generated from Field `User`.`email_count` of type `Int!`
+  """
+  email_count: OrderDirection
+  """
+  ✨ Generated from Field `User`.`id_count` of type `Int!`
+  """
+  id_count: OrderDirection
+  """
+  ✨ Generated from Field `User`.`photoUrl_count` of type `Int!`
+  """
+  photoUrl_count: OrderDirection
+  """
+  ✨ Generated from Field `User`.`createdAt_min` of type `Timestamp`
+  """
+  createdAt_min: OrderDirection
+  """
+  ✨ Generated from Field `User`.`createdAt_max` of type `Timestamp`
+  """
+  createdAt_max: OrderDirection
+}
+"""
+✨ Generated data input type for table 'Vote'. It includes all necessary fields for creating or upserting rows into table.
+"""
+input Vote_Data {
+  """
+  ✨ Generated from Field `Vote`.`id` of type `UUID!`
+  """
+  id: UUID
+  """
+  ✨ `_expr` server value variant of `id` (✨ Generated from Field `Vote`.`id` of type `UUID!`)
+  """
+  id_expr: UUID_Expr @fdc_forbiddenInVariables
+  """
+  ✨ Generated from Field `Vote`.`optionId` of type `UUID`
+  """
+  optionId: UUID
+  """
+  ✨ `_expr` server value variant of `optionId` (✨ Generated from Field `Vote`.`optionId` of type `UUID`)
+  """
+  optionId_expr: UUID_Expr @fdc_forbiddenInVariables
+  """
+  ✨ Generated from Field `Vote`.`pollId` of type `UUID`
+  """
+  pollId: UUID
+  """
+  ✨ `_expr` server value variant of `pollId` (✨ Generated from Field `Vote`.`pollId` of type `UUID`)
+  """
+  pollId_expr: UUID_Expr @fdc_forbiddenInVariables
+  """
+  ✨ Generated from Field `Vote`.`voterId` of type `UUID`
+  """
+  voterId: UUID
+  """
+  ✨ `_expr` server value variant of `voterId` (✨ Generated from Field `Vote`.`voterId` of type `UUID`)
+  """
+  voterId_expr: UUID_Expr @fdc_forbiddenInVariables
+  """
+  ✨ Generated from Field `Vote`.`option` of type `Option`
+  """
+  option: Option_Key @fdc_forbiddenInVariables
+  """
+  ✨ Generated from Field `Vote`.`poll` of type `Poll`
+  """
+  poll: Poll_Key @fdc_forbiddenInVariables
+  """
+  ✨ Generated from Field `Vote`.`voter` of type `User`
+  """
+  voter: User_Key @fdc_forbiddenInVariables
+  """
+  ✨ Generated from Field `Vote`.`createdAt` of type `Timestamp!`
+  """
+  createdAt: Timestamp
+  """
+  ✨ `_expr` server value variant of `createdAt` (✨ Generated from Field `Vote`.`createdAt` of type `Timestamp!`)
+  """
+  createdAt_expr: Timestamp_Expr @fdc_forbiddenInVariables
+  """
+  ✨ `_time` server value variant of `createdAt` (✨ Generated from Field `Vote`.`createdAt` of type `Timestamp!`)
+  """
+  createdAt_time: Timestamp_Relative @fdc_forbiddenInVariables
+  """
+  ✨ `_update` server value variant of `createdAt` (✨ Generated from Field `Vote`.`createdAt` of type `Timestamp!`)
+  """
+  createdAt_update: [Timestamp_Update!] @fdc_forbiddenInVariables
+}
+"""
+✨ Generated filter input type for table 'Vote'. This input allows filtering objects using various conditions. Use `_or`, `_and`, and `_not` to compose complex filters.
+"""
+input Vote_Filter {
+  """
+  Apply multiple filter conditions using `AND` logic.
+  """
+  _and: [Vote_Filter!]
+  """
+  Negate the result of the provided filter condition.
+  """
+  _not: Vote_Filter
+  """
+  Apply multiple filter conditions using `OR` logic.
+  """
+  _or: [Vote_Filter!]
+  """
+  ✨ Generated from Field `Vote`.`id` of type `UUID!`
+  """
+  id: UUID_Filter
+  """
+  ✨ Generated from Field `Vote`.`optionId` of type `UUID`
+  """
+  optionId: UUID_Filter
+  """
+  ✨ Generated from Field `Vote`.`pollId` of type `UUID`
+  """
+  pollId: UUID_Filter
+  """
+  ✨ Generated from Field `Vote`.`voterId` of type `UUID`
+  """
+  voterId: UUID_Filter
+  """
+  ✨ Generated from Field `Vote`.`option` of type `Option`
+  """
+  option: Option_Filter
+  """
+  ✨ Generated from Field `Vote`.`poll` of type `Poll`
+  """
+  poll: Poll_Filter
+  """
+  ✨ Generated from Field `Vote`.`voter` of type `User`
+  """
+  voter: User_Filter
+  """
+  ✨ Generated from Field `Vote`.`createdAt` of type `Timestamp!`
+  """
+  createdAt: Timestamp_Filter
+}
+"""
+✨ Generated first-row input type for table 'Vote'. This input selects the first row matching the filter criteria, ordered according to the specified conditions.
+"""
+input Vote_FirstRow {
+  """
+  Order the result by the specified fields.
+  """
+  orderBy: [Vote_Order!]
+  """
+  Filters rows based on the specified conditions.
+  """
+  where: Vote_Filter
+}
+"""
+✨ Generated having input type for table 'Vote'. This input allows you to filter groups during aggregate queries using various conditions. Use `_or`, `_and`, and `_not` to compose complex filters.
+"""
+input Vote_Having {
+  """
+  Apply multiple Having conditions using `AND` logic.
+  """
+  _and: [Vote_Having!]
+  """
+  Whether to apply DISTINCT to the aggregate function.
+  """
+  _distinct: Boolean
+  """
+  Negate the result of the provided Having condition.
+  """
+  _not: Vote_Having
+  """
+  Apply multiple Having conditions using `OR` logic.
+  """
+  _or: [Vote_Having!]
+  """
+  ✨ Generated from Field `Vote`.`_count` of type `Int!`
+  """
+  _count: Int_Filter
+  """
+  ✨ Generated from Field `Vote`.`createdAt_count` of type `Int!`
+  """
+  createdAt_count: Int_Filter
+  """
+  ✨ Generated from Field `Vote`.`id_count` of type `Int!`
+  """
+  id_count: Int_Filter
+  """
+  ✨ Generated from Field `Vote`.`optionId_count` of type `Int!`
+  """
+  optionId_count: Int_Filter
+  """
+  ✨ Generated from Field `Vote`.`pollId_count` of type `Int!`
+  """
+  pollId_count: Int_Filter
+  """
+  ✨ Generated from Field `Vote`.`voterId_count` of type `Int!`
+  """
+  voterId_count: Int_Filter
+  """
+  ✨ Generated from Field `Vote`.`createdAt_min` of type `Timestamp`
+  """
+  createdAt_min: Timestamp_Filter
+  """
+  ✨ Generated from Field `Vote`.`createdAt_max` of type `Timestamp`
+  """
+  createdAt_max: Timestamp_Filter
+}
+"""
+✨ Generated key input type for table 'Vote'. It represents the primary key fields used to uniquely identify a row in the table.
+"""
+input Vote_Key {
+  """
+  ✨ Generated from Field `Vote`.`id` of type `UUID!`
+  """
+  id: UUID
+  """
+  ✨ `_expr` server value variant of `id` (✨ Generated from Field `Vote`.`id` of type `UUID!`)
+  """
+  id_expr: UUID_Expr @fdc_forbiddenInVariables
+}
+"""
+✨ Generated list filter input type for table 'Vote'. This input applies filtering logic based on the count or existence of related objects that matches certain criteria.
+"""
+input Vote_ListFilter {
+  """
+  The desired number of objects that match the condition (defaults to at least one).
+  """
+  count: Int_Filter = {gt:0}
+  """
+  Condition of the related objects to filter for.
+  """
+  exist: Vote_Filter
+}
+"""
+✨ Generated order input type for table 'Vote'. This input defines the sorting order of rows in query results based on one or more fields.
+"""
+input Vote_Order {
+  """
+  ✨ Generated from Field `Vote`.`id` of type `UUID!`
+  """
+  id: OrderDirection
+  """
+  ✨ Generated from Field `Vote`.`optionId` of type `UUID`
+  """
+  optionId: OrderDirection
+  """
+  ✨ Generated from Field `Vote`.`pollId` of type `UUID`
+  """
+  pollId: OrderDirection
+  """
+  ✨ Generated from Field `Vote`.`voterId` of type `UUID`
+  """
+  voterId: OrderDirection
+  """
+  ✨ Generated from Field `Vote`.`option` of type `Option`
+  """
+  option: Option_Order
+  """
+  ✨ Generated from Field `Vote`.`poll` of type `Poll`
+  """
+  poll: Poll_Order
+  """
+  ✨ Generated from Field `Vote`.`voter` of type `User`
+  """
+  voter: User_Order
+  """
+  ✨ Generated from Field `Vote`.`createdAt` of type `Timestamp!`
+  """
+  createdAt: OrderDirection
+  """
+  ✨ Generated from Field `Vote`.`_count` of type `Int!`
+  """
+  _count: OrderDirection
+  """
+  ✨ Generated from Field `Vote`.`createdAt_count` of type `Int!`
+  """
+  createdAt_count: OrderDirection
+  """
+  ✨ Generated from Field `Vote`.`id_count` of type `Int!`
+  """
+  id_count: OrderDirection
+  """
+  ✨ Generated from Field `Vote`.`optionId_count` of type `Int!`
+  """
+  optionId_count: OrderDirection
+  """
+  ✨ Generated from Field `Vote`.`pollId_count` of type `Int!`
+  """
+  pollId_count: OrderDirection
+  """
+  ✨ Generated from Field `Vote`.`voterId_count` of type `Int!`
+  """
+  voterId_count: OrderDirection
+  """
+  ✨ Generated from Field `Vote`.`createdAt_min` of type `Timestamp`
+  """
+  createdAt_min: OrderDirection
+  """
+  ✨ Generated from Field `Vote`.`createdAt_max` of type `Timestamp`
+  """
+  createdAt_max: OrderDirection
+}

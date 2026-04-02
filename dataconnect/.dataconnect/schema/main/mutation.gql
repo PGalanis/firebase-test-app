@@ -1,0 +1,450 @@
+extend type Mutation {
+  """
+  ✨ Insert a single `Option` into the table and return its key. Columns not specified in `data` will receive defaults (e.g. `null`).
+  """
+  option_insert(
+    """
+    Data object to insert into the table.
+    """
+    data: Option_Data!
+  ): Option_KeyOutput! @fdc_generated(from: "Option", purpose: INSERT_SINGLE)
+  """
+  ✨ Insert a single `Poll` into the table and return its key. Columns not specified in `data` will receive defaults (e.g. `null`).
+  """
+  poll_insert(
+    """
+    Data object to insert into the table.
+    """
+    data: Poll_Data!
+  ): Poll_KeyOutput! @fdc_generated(from: "Poll", purpose: INSERT_SINGLE)
+  """
+  ✨ Insert a single `User` into the table and return its key. Columns not specified in `data` will receive defaults (e.g. `null`).
+  """
+  user_insert(
+    """
+    Data object to insert into the table.
+    """
+    data: User_Data!
+  ): User_KeyOutput! @fdc_generated(from: "User", purpose: INSERT_SINGLE)
+  """
+  ✨ Insert a single `Vote` into the table and return its key. Columns not specified in `data` will receive defaults (e.g. `null`).
+  """
+  vote_insert(
+    """
+    Data object to insert into the table.
+    """
+    data: Vote_Data!
+  ): Vote_KeyOutput! @fdc_generated(from: "Vote", purpose: INSERT_SINGLE)
+  """
+  ✨ Insert `Option` objects into the table and return their keys. Columns not specified in `data` will receive defaults (e.g. `null`).
+  """
+  option_insertMany(
+    """
+    List of data objects to insert into the table.
+    """
+    data: [Option_Data!]!
+  ): [Option_KeyOutput!]! @fdc_generated(from: "Option", purpose: INSERT_MULTIPLE)
+  """
+  ✨ Insert `Poll` objects into the table and return their keys. Columns not specified in `data` will receive defaults (e.g. `null`).
+  """
+  poll_insertMany(
+    """
+    List of data objects to insert into the table.
+    """
+    data: [Poll_Data!]!
+  ): [Poll_KeyOutput!]! @fdc_generated(from: "Poll", purpose: INSERT_MULTIPLE)
+  """
+  ✨ Insert `User` objects into the table and return their keys. Columns not specified in `data` will receive defaults (e.g. `null`).
+  """
+  user_insertMany(
+    """
+    List of data objects to insert into the table.
+    """
+    data: [User_Data!]!
+  ): [User_KeyOutput!]! @fdc_generated(from: "User", purpose: INSERT_MULTIPLE)
+  """
+  ✨ Insert `Vote` objects into the table and return their keys. Columns not specified in `data` will receive defaults (e.g. `null`).
+  """
+  vote_insertMany(
+    """
+    List of data objects to insert into the table.
+    """
+    data: [Vote_Data!]!
+  ): [Vote_KeyOutput!]! @fdc_generated(from: "Vote", purpose: INSERT_MULTIPLE)
+  """
+  ✨ Insert or update a single `Option` into the table, based on the primary key. Returns the key of the newly inserted or existing updated `Option`.
+  """
+  option_upsert(
+    """
+    Data object to insert or update if it already exists.
+    """
+    data: Option_Data!
+  ): Option_KeyOutput! @fdc_generated(from: "Option", purpose: UPSERT_SINGLE)
+  """
+  ✨ Insert or update a single `Poll` into the table, based on the primary key. Returns the key of the newly inserted or existing updated `Poll`.
+  """
+  poll_upsert(
+    """
+    Data object to insert or update if it already exists.
+    """
+    data: Poll_Data!
+  ): Poll_KeyOutput! @fdc_generated(from: "Poll", purpose: UPSERT_SINGLE)
+  """
+  ✨ Insert or update a single `User` into the table, based on the primary key. Returns the key of the newly inserted or existing updated `User`.
+  """
+  user_upsert(
+    """
+    Data object to insert or update if it already exists.
+    """
+    data: User_Data!
+  ): User_KeyOutput! @fdc_generated(from: "User", purpose: UPSERT_SINGLE)
+  """
+  ✨ Insert or update a single `Vote` into the table, based on the primary key. Returns the key of the newly inserted or existing updated `Vote`.
+  """
+  vote_upsert(
+    """
+    Data object to insert or update if it already exists.
+    """
+    data: Vote_Data!
+  ): Vote_KeyOutput! @fdc_generated(from: "Vote", purpose: UPSERT_SINGLE)
+  """
+  ✨ Insert or update `Option` objects into the table, based on the primary key. Returns the key of the newly inserted or existing updated `Option`.
+  """
+  option_upsertMany(
+    """
+    List of data objects to insert or update if it already exists.
+    """
+    data: [Option_Data!]!
+  ): [Option_KeyOutput!]! @fdc_generated(from: "Option", purpose: UPSERT_MULTIPLE)
+  """
+  ✨ Insert or update `Poll` objects into the table, based on the primary key. Returns the key of the newly inserted or existing updated `Poll`.
+  """
+  poll_upsertMany(
+    """
+    List of data objects to insert or update if it already exists.
+    """
+    data: [Poll_Data!]!
+  ): [Poll_KeyOutput!]! @fdc_generated(from: "Poll", purpose: UPSERT_MULTIPLE)
+  """
+  ✨ Insert or update `User` objects into the table, based on the primary key. Returns the key of the newly inserted or existing updated `User`.
+  """
+  user_upsertMany(
+    """
+    List of data objects to insert or update if it already exists.
+    """
+    data: [User_Data!]!
+  ): [User_KeyOutput!]! @fdc_generated(from: "User", purpose: UPSERT_MULTIPLE)
+  """
+  ✨ Insert or update `Vote` objects into the table, based on the primary key. Returns the key of the newly inserted or existing updated `Vote`.
+  """
+  vote_upsertMany(
+    """
+    List of data objects to insert or update if it already exists.
+    """
+    data: [Vote_Data!]!
+  ): [Vote_KeyOutput!]! @fdc_generated(from: "Vote", purpose: UPSERT_MULTIPLE)
+  """
+  ✨ Update a single `Option` based on `id`, `key` or `first`, setting columns specified in `data`. Returns the key of the updated `Option` or `null` if not found.
+  """
+  option_update(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: Option_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: Option_FirstRow
+
+    """
+    Data object containing fields to be updated.
+    """
+    data: Option_Data!
+  ): Option_KeyOutput @fdc_generated(from: "Option", purpose: UPDATE_SINGLE)
+  """
+  ✨ Update a single `Poll` based on `id`, `key` or `first`, setting columns specified in `data`. Returns the key of the updated `Poll` or `null` if not found.
+  """
+  poll_update(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: Poll_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: Poll_FirstRow
+
+    """
+    Data object containing fields to be updated.
+    """
+    data: Poll_Data!
+  ): Poll_KeyOutput @fdc_generated(from: "Poll", purpose: UPDATE_SINGLE)
+  """
+  ✨ Update a single `User` based on `id`, `key` or `first`, setting columns specified in `data`. Returns the key of the updated `User` or `null` if not found.
+  """
+  user_update(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: User_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: User_FirstRow
+
+    """
+    Data object containing fields to be updated.
+    """
+    data: User_Data!
+  ): User_KeyOutput @fdc_generated(from: "User", purpose: UPDATE_SINGLE)
+  """
+  ✨ Update a single `Vote` based on `id`, `key` or `first`, setting columns specified in `data`. Returns the key of the updated `Vote` or `null` if not found.
+  """
+  vote_update(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: Vote_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: Vote_FirstRow
+
+    """
+    Data object containing fields to be updated.
+    """
+    data: Vote_Data!
+  ): Vote_KeyOutput @fdc_generated(from: "Vote", purpose: UPDATE_SINGLE)
+  """
+  ✨ Update `Option` objects matching `where` conditions (or `all`, if true) according to `data`. Returns the number of rows updated.
+  """
+  option_updateMany(
+    """
+    Filter condition to specify which rows to update.
+    """
+    where: Option_Filter
+
+    """
+    Set to true to update all rows.
+    """
+    all: Boolean = false
+
+    """
+    Data object containing fields to update.
+    """
+    data: Option_Data!
+  ): Int! @fdc_generated(from: "Option", purpose: UPDATE_MULTIPLE)
+  """
+  ✨ Update `Poll` objects matching `where` conditions (or `all`, if true) according to `data`. Returns the number of rows updated.
+  """
+  poll_updateMany(
+    """
+    Filter condition to specify which rows to update.
+    """
+    where: Poll_Filter
+
+    """
+    Set to true to update all rows.
+    """
+    all: Boolean = false
+
+    """
+    Data object containing fields to update.
+    """
+    data: Poll_Data!
+  ): Int! @fdc_generated(from: "Poll", purpose: UPDATE_MULTIPLE)
+  """
+  ✨ Update `User` objects matching `where` conditions (or `all`, if true) according to `data`. Returns the number of rows updated.
+  """
+  user_updateMany(
+    """
+    Filter condition to specify which rows to update.
+    """
+    where: User_Filter
+
+    """
+    Set to true to update all rows.
+    """
+    all: Boolean = false
+
+    """
+    Data object containing fields to update.
+    """
+    data: User_Data!
+  ): Int! @fdc_generated(from: "User", purpose: UPDATE_MULTIPLE)
+  """
+  ✨ Update `Vote` objects matching `where` conditions (or `all`, if true) according to `data`. Returns the number of rows updated.
+  """
+  vote_updateMany(
+    """
+    Filter condition to specify which rows to update.
+    """
+    where: Vote_Filter
+
+    """
+    Set to true to update all rows.
+    """
+    all: Boolean = false
+
+    """
+    Data object containing fields to update.
+    """
+    data: Vote_Data!
+  ): Int! @fdc_generated(from: "Vote", purpose: UPDATE_MULTIPLE)
+  """
+  ✨ Delete a single `Option` based on `id`, `key` or `first` and return its key (or `null` if not found).
+  """
+  option_delete(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: Option_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: Option_FirstRow
+  ): Option_KeyOutput @fdc_generated(from: "Option", purpose: DELETE_SINGLE)
+  """
+  ✨ Delete a single `Poll` based on `id`, `key` or `first` and return its key (or `null` if not found).
+  """
+  poll_delete(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: Poll_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: Poll_FirstRow
+  ): Poll_KeyOutput @fdc_generated(from: "Poll", purpose: DELETE_SINGLE)
+  """
+  ✨ Delete a single `User` based on `id`, `key` or `first` and return its key (or `null` if not found).
+  """
+  user_delete(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: User_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: User_FirstRow
+  ): User_KeyOutput @fdc_generated(from: "User", purpose: DELETE_SINGLE)
+  """
+  ✨ Delete a single `Vote` based on `id`, `key` or `first` and return its key (or `null` if not found).
+  """
+  vote_delete(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: Vote_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: Vote_FirstRow
+  ): Vote_KeyOutput @fdc_generated(from: "Vote", purpose: DELETE_SINGLE)
+  """
+  ✨ Delete `Option` objects matching `where` conditions (or `all`, if true). Returns the number of rows deleted.
+  """
+  option_deleteMany(
+    """
+    Filter condition to specify which rows to delete.
+    """
+    where: Option_Filter
+
+    """
+    Set to true to delete all rows.
+    """
+    all: Boolean = false
+  ): Int! @fdc_generated(from: "Option", purpose: DELETE_MULTIPLE)
+  """
+  ✨ Delete `Poll` objects matching `where` conditions (or `all`, if true). Returns the number of rows deleted.
+  """
+  poll_deleteMany(
+    """
+    Filter condition to specify which rows to delete.
+    """
+    where: Poll_Filter
+
+    """
+    Set to true to delete all rows.
+    """
+    all: Boolean = false
+  ): Int! @fdc_generated(from: "Poll", purpose: DELETE_MULTIPLE)
+  """
+  ✨ Delete `User` objects matching `where` conditions (or `all`, if true). Returns the number of rows deleted.
+  """
+  user_deleteMany(
+    """
+    Filter condition to specify which rows to delete.
+    """
+    where: User_Filter
+
+    """
+    Set to true to delete all rows.
+    """
+    all: Boolean = false
+  ): Int! @fdc_generated(from: "User", purpose: DELETE_MULTIPLE)
+  """
+  ✨ Delete `Vote` objects matching `where` conditions (or `all`, if true). Returns the number of rows deleted.
+  """
+  vote_deleteMany(
+    """
+    Filter condition to specify which rows to delete.
+    """
+    where: Vote_Filter
+
+    """
+    Set to true to delete all rows.
+    """
+    all: Boolean = false
+  ): Int! @fdc_generated(from: "Vote", purpose: DELETE_MULTIPLE)
+}

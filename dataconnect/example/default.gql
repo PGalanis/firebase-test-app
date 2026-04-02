@@ -1,0 +1,12 @@
+query AllPolls @auth(level: PUBLIC, insecureReason: "This operation is safe to expose to the public as it retrieves public poll information.") {
+  polls {
+    id
+    question
+    createdAt
+    expiresAt
+    creator {
+      displayName
+      email
+    }
+  }
+}
